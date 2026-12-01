@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm install --no-audit --no-fund
       - name: Snapshot (all Drift accounts)
         env:
           RPC_URL: ${{ secrets.RPC_URL }}   # optional; falls back to public RPC
