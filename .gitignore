@@ -1,4 +1,4 @@
 node_modules/
-web/data/
+web/data/positions.json
 .env
 *.log

@@ -20,6 +20,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      HAS_RPC: ${{ secrets.RPC_URL != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,7 +29,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm install --no-audit --no-fund
-      - name: Snapshot (all Drift accounts)
+      - name: Snapshot (all Drift accounts; only when an RPC_URL secret is set)
+        if: ${{ env.HAS_RPC == 'true' }}
+        continue-on-error: true
         env:
           RPC_URL: ${{ secrets.RPC_URL }}   # optional; falls back to public RPC
           MAX_USERS: "0"

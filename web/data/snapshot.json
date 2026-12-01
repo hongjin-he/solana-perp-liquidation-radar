@@ -1,0 +1,420 @@
+{
+ "generatedAt": "2026-12-01T05:37:49.184Z",
+ "rpc": "https://api.mainnet-beta.solana.com",
+ "totalDriftUserAccounts": 206984,
+ "accountsScanned": 8000,
+ "accountsWithTrackedPerp": 126,
+ "positionsWithoutLiqPrice": 23,
+ "positionsSkippedOtherSpotCollateral": 68,
+ "markets": {
+  "SOL-PERP": {
+   "markPrice": 83.945,
+   "positions": 52,
+   "openNotionalLong": 1280040.3691999996,
+   "openNotionalShort": 9524.3997,
+   "heatmap": [
+    {
+     "pct": -26,
+     "long": 1256358.64525,
+     "short": 0
+    },
+    {
+     "pct": -24,
+     "long": 180.48174999999998,
+     "short": 0
+    },
+    {
+     "pct": -22,
+     "long": 61.279849999999996,
+     "short": 0
+    },
+    {
+     "pct": -21,
+     "long": 41.9725,
+     "short": 0
+    },
+    {
+     "pct": -15,
+     "long": 3500.5065,
+     "short": 0
+    },
+    {
+     "pct": -11,
+     "long": 4197.25,
+     "short": 0
+    },
+    {
+     "pct": -10,
+     "long": 1307.0236499999999,
+     "short": 0
+    },
+    {
+     "pct": -4,
+     "long": 846.1655999999999,
+     "short": 0
+    },
+    {
+     "pct": 9,
+     "long": 0,
+     "short": 1678.8999999999999
+    },
+    {
+     "pct": 17,
+     "long": 0,
+     "short": 45.3303
+    },
+    {
+     "pct": 24,
+     "long": 0,
+     "short": 1511.0099999999998
+    }
+   ],
+   "cascade": [
+    {
+     "movePct": 1,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 2,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 3,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 4,
+     "down_longs": 846.1655999999999,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 5,
+     "down_longs": 846.1655999999999,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 6,
+     "down_longs": 846.1655999999999,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 7,
+     "down_longs": 846.1655999999999,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 8,
+     "down_longs": 846.1655999999999,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 9,
+     "down_longs": 846.1655999999999,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 10,
+     "down_longs": 2153.18925,
+     "up_shorts": 1678.8999999999999
+    },
+    {
+     "movePct": 11,
+     "down_longs": 6350.439249999999,
+     "up_shorts": 1678.8999999999999
+    },
+    {
+     "movePct": 12,
+     "down_longs": 6350.439249999999,
+     "up_shorts": 1678.8999999999999
+    },
+    {
+     "movePct": 13,
+     "down_longs": 6350.439249999999,
+     "up_shorts": 1678.8999999999999
+    },
+    {
+     "movePct": 14,
+     "down_longs": 6350.439249999999,
+     "up_shorts": 1678.8999999999999
+    },
+    {
+     "movePct": 15,
+     "down_longs": 9850.945749999999,
+     "up_shorts": 1678.8999999999999
+    },
+    {
+     "movePct": 16,
+     "down_longs": 9850.945749999999,
+     "up_shorts": 1678.8999999999999
+    },
+    {
+     "movePct": 17,
+     "down_longs": 9850.945749999999,
+     "up_shorts": 1678.8999999999999
+    },
+    {
+     "movePct": 18,
+     "down_longs": 9850.945749999999,
+     "up_shorts": 1724.2303
+    },
+    {
+     "movePct": 19,
+     "down_longs": 9850.945749999999,
+     "up_shorts": 1724.2303
+    },
+    {
+     "movePct": 20,
+     "down_longs": 9850.945749999999,
+     "up_shorts": 1724.2303
+    }
+   ]
+  },
+  "BTC-PERP": {
+   "markPrice": 68118.628432,
+   "positions": 11,
+   "openNotionalLong": 2329.6570923744,
+   "openNotionalShort": 125706.11690841279,
+   "heatmap": [
+    {
+     "pct": -6,
+     "long": 1396.431882856,
+     "short": 0
+    },
+    {
+     "pct": 0,
+     "long": 0,
+     "short": 504.0778503968
+    },
+    {
+     "pct": 1,
+     "long": 0,
+     "short": 231.60333666879998
+    },
+    {
+     "pct": 20,
+     "long": 0,
+     "short": 6.8118628432
+    }
+   ],
+   "cascade": [
+    {
+     "movePct": 1,
+     "down_longs": 0,
+     "up_shorts": 504.0778503968
+    },
+    {
+     "movePct": 2,
+     "down_longs": 0,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 3,
+     "down_longs": 0,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 4,
+     "down_longs": 0,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 5,
+     "down_longs": 0,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 6,
+     "down_longs": 1396.431882856,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 7,
+     "down_longs": 1396.431882856,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 8,
+     "down_longs": 1396.431882856,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 9,
+     "down_longs": 1396.431882856,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 10,
+     "down_longs": 1396.431882856,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 11,
+     "down_longs": 1396.431882856,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 12,
+     "down_longs": 1396.431882856,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 13,
+     "down_longs": 1396.431882856,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 14,
+     "down_longs": 1396.431882856,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 15,
+     "down_longs": 1396.431882856,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 16,
+     "down_longs": 1396.431882856,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 17,
+     "down_longs": 1396.431882856,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 18,
+     "down_longs": 1396.431882856,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 19,
+     "down_longs": 1396.431882856,
+     "up_shorts": 735.6811870655999
+    },
+    {
+     "movePct": 20,
+     "down_longs": 1396.431882856,
+     "up_shorts": 735.6811870655999
+    }
+   ]
+  },
+  "ETH-PERP": {
+   "markPrice": 2128.522358,
+   "positions": 2,
+   "openNotionalLong": 136.225430912,
+   "openNotionalShort": 1106.83162616,
+   "heatmap": [],
+   "cascade": [
+    {
+     "movePct": 1,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 2,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 3,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 4,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 5,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 6,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 7,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 8,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 9,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 10,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 11,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 12,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 13,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 14,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 15,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 16,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 17,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 18,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 19,
+     "down_longs": 0,
+     "up_shorts": 0
+    },
+    {
+     "movePct": 20,
+     "down_longs": 0,
+     "up_shorts": 0
+    }
+   ]
+  }
+ },
+ "assumptions": [
+  "Static cascade: positions whose liquidation price lies between mark and mark*(1+/-x%) are counted; no price impact or margin refill.",
+  "Liquidation prices come from the Drift SDK at snapshot time; cross-margin accounts shift as other positions move.",
+  "Only SOL/BTC/ETH perps are tracked. Notional = |base| * oracle price."
+ ]
+}
