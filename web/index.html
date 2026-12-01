@@ -26,43 +26,33 @@
   .level{display:inline-block;margin-top:26px;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.04em}
   footer{position:relative;z-index:1;color:#5d5d6b;font-size:12.5px;line-height:1.7;text-align:center;padding:0 20px 40px;max-width:720px}
   footer a{color:#8b8b99}
+  .h{font-size:clamp(26px,4.5vw,38px);font-weight:700;line-height:1.25;margin:26px 0 40px;letter-spacing:-.01em}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+  .card{border:1px solid var(--line);border-radius:20px;padding:26px 18px;background:rgba(12,12,18,.75);backdrop-filter:blur(6px)}
+  .card .sym{font-size:15px;font-weight:700;color:var(--mute);letter-spacing:.1em}
+  .card .num{font-size:clamp(40px,7vw,56px);font-weight:800;margin:10px 0 4px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .card .pct{color:var(--mute);font-size:14px}
+  .card .level{margin-top:16px}
 </style>
 </head>
 <body>
 <main>
   <div class="eyebrow">LIQUIDATION RADAR · SOLANA PERPS</div>
-  <div class="tabs" id="tabs"></div>
-  <div class="q" id="q"></div>
-  <div class="big" id="big">–</div>
-  <div class="sub" id="sub"></div>
-  <div class="slider">
-    <input type="range" id="move" min="-20" max="20" step="1" value="-10">
-    <div class="ticks"><span>Price −20%</span><span>0</span><span>+20%</span></div>
-  </div>
-  <div class="level" id="level"></div>
+  <h1 class="h">If prices fall 10% today,<br>this much gets liquidated on Drift</h1>
+  <div class="cards" id="cards"></div>
 </main>
 <footer id="foot"></footer>
 <script>
 const fmt=v=>v>=1e9?'$'+(v/1e9).toFixed(2)+'B':v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+(v/1e3).toFixed(0)+'K':'$'+Math.round(v);
-let D,mk='SOL-PERP';
-function liq(m,pct){ // static first-order: sum notional whose liquidation sits between mark and the move
-  let s=0;for(const b of m.heatmap){ if(pct<0&&b.pct<0&&b.pct>=pct) s+=b.long; if(pct>0&&b.pct>0&&b.pct<=pct) s+=b.short; } return s;}
-function render(){
-  const m=D.markets[mk], pct=+document.getElementById('move').value, sym=mk.split('-')[0];
-  const side=pct<0?'longs':'shorts', base=pct<0?m.openNotionalLong:m.openNotionalShort;
-  const v=pct===0?0:liq(m,pct), share=base?v/base:0;
-  document.getElementById('q').innerHTML=pct===0?`Move the slider to see what breaks.`:`If <b>${sym}</b> ${pct<0?'falls':'rises'} <b>${Math.abs(pct)}%</b>, this much gets liquidated:`;
-  document.getElementById('big').textContent=pct===0?'$0':fmt(v);
-  document.getElementById('sub').textContent=pct===0?'':`${(share*100).toFixed(1)}% of all open ${sym} ${side} on Drift`;
-  const lv=document.getElementById('level');
-  const [t,c]=share>=.2?['HIGH RISK','#ff4d6d']:share>=.05?['ELEVATED','#ffb020']:['LOW','#14F195'];
-  lv.textContent=pct===0?'':t; lv.style.background=c+'22'; lv.style.color=c; lv.style.display=pct===0?'none':'inline-block';
-  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===mk));
-}
+const MOVE=-10;
 fetch('data/snapshot.json').then(r=>r.json()).then(d=>{
-  D=d; const tabs=document.getElementById('tabs');
-  Object.keys(d.markets).forEach(k=>{const b=document.createElement('button');b.textContent=k.split('-')[0];b.dataset.k=k;b.onclick=()=>{mk=k;render()};tabs.appendChild(b)});
-  document.getElementById('move').oninput=render; render();
+  const box=document.getElementById('cards');
+  for(const [k,m] of Object.entries(d.markets)){
+    let v=0;for(const b of m.heatmap){ if(b.pct<0&&b.pct>=MOVE) v+=b.long; }
+    const share=m.openNotionalLong?v/m.openNotionalLong:0;
+    const [t,c]=share>=.2?['HIGH RISK','#ff4d6d']:share>=.05?['ELEVATED','#ffb020']:['LOW','#14F195'];
+    box.insertAdjacentHTML('beforeend',`<div class="card"><div class="sym">${k.split('-')[0]}</div><div class="num">${fmt(v)}</div><div class="pct">${(share*100).toFixed(1)}% of open longs</div><div class="level" style="background:${c}22;color:${c}">${t}</div></div>`);
+  }
   const t=new Date(d.generatedAt);
   document.getElementById('foot').innerHTML=`Drift · ${d.accountsScanned.toLocaleString()} accounts scanned · updated ${t.toUTCString().slice(5,22)} UTC · refreshes every 3h<br>First-order estimate: ignores price impact and margin top-ups. Risk information only, not investment advice.<br><a href="detail.html">Full heatmap &amp; method</a> · <a href="https://github.com/hongjin-he/solana-perp-liquidation-radar">Open source on GitHub</a>`;
 });
