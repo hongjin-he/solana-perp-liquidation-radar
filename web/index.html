@@ -1,43 +1,71 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Solana Perp Liquidation Radar</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquidation Radar · Solana perps</title>
 <style>
-body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#0b0e14;color:#e6e6e6}
-main{max-width:1000px;margin:0 auto;padding:24px}
-h1{margin:0 0 4px}.sub{color:#8b93a1;margin-bottom:16px}
-.card{background:#141a24;border-radius:10px;padding:16px;margin:16px 0}
-select{background:#0b0e14;color:#e6e6e6;border:1px solid #333;padding:4px 8px}
-table{border-collapse:collapse;width:100%}td,th{padding:4px 8px;text-align:right;border-bottom:1px solid #222}
-.long{color:#26a69a}.short{color:#ef5350}.warn{color:#f5a623;font-size:13px}
-canvas{width:100%;height:280px}
-</style></head><body><main>
-<h1>Solana Perp Liquidation Radar</h1>
-<div class="sub" id="meta">loading snapshot…</div>
-<div class="card"><label>Market <select id="mkt"></select></label> <span id="mark"></span></div>
-<div class="card"><h3>Liquidation heatmap (notional per 1% liquidation-price bucket vs mark)</h3><canvas id="cv" width="960" height="280"></canvas></div>
-<div class="card"><h3>Cascade risk (static): notional liquidated if price moves by X%</h3><table id="tb"></table></div>
-<div class="card warn" id="assume"></div>
-<div class="card warn">Risk information only. Not investment advice. Data is a snapshot of public on-chain state and may be stale or incomplete. MIT licensed.</div>
+  :root{--bg:#000;--fg:#fff;--mute:#8b8b99;--line:#1c1c24;--p:#9945FF;--g:#14F195;--r:#ff4d6d}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Inter,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  body:before{content:"";position:fixed;inset:-20% -10% auto auto;width:70vw;height:70vw;background:radial-gradient(circle,rgba(153,69,255,.28),transparent 60%);pointer-events:none}
+  body:after{content:"";position:fixed;inset:auto auto -25% -15%;width:60vw;height:60vw;background:radial-gradient(circle,rgba(20,241,149,.16),transparent 60%);pointer-events:none}
+  main{position:relative;z-index:1;width:min(720px,92vw);padding:64px 0 48px;text-align:center}
+  .eyebrow{font-size:13px;letter-spacing:.14em;font-weight:700;background:linear-gradient(90deg,var(--p),var(--g));-webkit-background-clip:text;color:transparent}
+  .tabs{display:inline-flex;gap:6px;margin:28px 0 36px;padding:5px;border:1px solid var(--line);border-radius:999px;background:#0a0a0f}
+  .tabs button{background:none;border:0;color:var(--mute);font:600 15px inherit;padding:9px 20px;border-radius:999px;cursor:pointer}
+  .tabs button.on{background:#fff;color:#000}
+  .q{font-size:22px;color:#cfcfd8;line-height:1.4}
+  .q b{color:#fff}
+  .big{font-size:clamp(64px,13vw,120px);font-weight:800;letter-spacing:-.03em;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+  .sub{color:var(--mute);font-size:16px}
+  .slider{margin:40px auto 10px;width:100%}
+  input[type=range]{width:100%;-webkit-appearance:none;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--r),#333 50%,var(--g))}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+  .ticks{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:10px}
+  .level{display:inline-block;margin-top:26px;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.04em}
+  footer{position:relative;z-index:1;color:#5d5d6b;font-size:12.5px;line-height:1.7;text-align:center;padding:0 20px 40px;max-width:720px}
+  footer a{color:#8b8b99}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">LIQUIDATION RADAR · SOLANA PERPS</div>
+  <div class="tabs" id="tabs"></div>
+  <div class="q" id="q"></div>
+  <div class="big" id="big">–</div>
+  <div class="sub" id="sub"></div>
+  <div class="slider">
+    <input type="range" id="move" min="-20" max="20" step="1" value="-10">
+    <div class="ticks"><span>Price −20%</span><span>0</span><span>+20%</span></div>
+  </div>
+  <div class="level" id="level"></div>
 </main>
+<footer id="foot"></footer>
 <script>
-const fmt=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':n.toFixed(0);
-fetch('data/snapshot.json').then(r=>r.json()).then(s=>{
-  document.getElementById('meta').textContent=`Snapshot ${s.generatedAt} · ${s.accountsScanned}/${s.totalDriftUserAccounts} Drift accounts scanned · ${s.accountsWithTrackedPerp} with SOL/BTC/ETH perps`;
-  document.getElementById('assume').innerHTML='<b>Assumptions:</b><br>'+s.assumptions.join('<br>');
-  const sel=document.getElementById('mkt');
-  Object.keys(s.markets).forEach(k=>sel.add(new Option(k,k)));
-  const draw=()=>{
-    const m=s.markets[sel.value];
-    document.getElementById('mark').textContent='mark '+m.markPrice.toFixed(2)+' · '+m.positions+' positions';
-    const cv=document.getElementById('cv'),c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
-    const mx=Math.max(1,...m.heatmap.flatMap(b=>[b.long,b.short])),W=cv.width/61;
-    m.heatmap.forEach(b=>{const x=(b.pct+30)*W;
-      c.fillStyle='#26a69a';c.fillRect(x,cv.height-b.long/mx*cv.height,W-1,b.long/mx*cv.height);
-      c.fillStyle='#ef5350';c.fillRect(x,cv.height-b.short/mx*cv.height,W-1,b.short/mx*cv.height)});
-    c.fillStyle='#fff';c.fillRect(30*W+W/2,0,1,cv.height);
-    document.getElementById('tb').innerHTML='<tr><th>Move</th><th>Longs liquidated (price down)</th><th>Shorts liquidated (price up)</th></tr>'+
-      m.cascade.map(r=>`<tr><td>±${r.movePct}%</td><td class="long">${fmt(r.down_longs)}</td><td class="short">${fmt(r.up_shorts)}</td></tr>`).join('');
-  };
-  sel.onchange=draw;draw();
-}).catch(e=>{document.getElementById('meta').textContent='No snapshot yet: run `npm run snapshot` ('+e+')'});
-</script></body></html>
+const fmt=v=>v>=1e9?'$'+(v/1e9).toFixed(2)+'B':v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+(v/1e3).toFixed(0)+'K':'$'+Math.round(v);
+let D,mk='SOL-PERP';
+function liq(m,pct){ // static first-order: sum notional whose liquidation sits between mark and the move
+  let s=0;for(const b of m.heatmap){ if(pct<0&&b.pct<0&&b.pct>=pct) s+=b.long; if(pct>0&&b.pct>0&&b.pct<=pct) s+=b.short; } return s;}
+function render(){
+  const m=D.markets[mk], pct=+document.getElementById('move').value, sym=mk.split('-')[0];
+  const side=pct<0?'longs':'shorts', base=pct<0?m.openNotionalLong:m.openNotionalShort;
+  const v=pct===0?0:liq(m,pct), share=base?v/base:0;
+  document.getElementById('q').innerHTML=pct===0?`Move the slider to see what breaks.`:`If <b>${sym}</b> ${pct<0?'falls':'rises'} <b>${Math.abs(pct)}%</b>, this much gets liquidated:`;
+  document.getElementById('big').textContent=pct===0?'$0':fmt(v);
+  document.getElementById('sub').textContent=pct===0?'':`${(share*100).toFixed(1)}% of all open ${sym} ${side} on Drift`;
+  const lv=document.getElementById('level');
+  const [t,c]=share>=.2?['HIGH RISK','#ff4d6d']:share>=.05?['ELEVATED','#ffb020']:['LOW','#14F195'];
+  lv.textContent=pct===0?'':t; lv.style.background=c+'22'; lv.style.color=c; lv.style.display=pct===0?'none':'inline-block';
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===mk));
+}
+fetch('data/snapshot.json').then(r=>r.json()).then(d=>{
+  D=d; const tabs=document.getElementById('tabs');
+  Object.keys(d.markets).forEach(k=>{const b=document.createElement('button');b.textContent=k.split('-')[0];b.dataset.k=k;b.onclick=()=>{mk=k;render()};tabs.appendChild(b)});
+  document.getElementById('move').oninput=render; render();
+  const t=new Date(d.generatedAt);
+  document.getElementById('foot').innerHTML=`Drift · ${d.accountsScanned.toLocaleString()} accounts scanned · updated ${t.toUTCString().slice(5,22)} UTC · refreshes every 3h<br>First-order estimate: ignores price impact and margin top-ups. Risk information only, not investment advice.<br><a href="detail.html">Full heatmap &amp; method</a> · <a href="https://github.com/hongjin-he/solana-perp-liquidation-radar">Open source on GitHub</a>`;
+});
+</script>
+</body>
+</html>

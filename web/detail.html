@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana Perp Liquidation Radar</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#0b0e14;color:#e6e6e6}
+main{max-width:1000px;margin:0 auto;padding:24px}
+h1{margin:0 0 4px}.sub{color:#8b93a1;margin-bottom:16px}
+.card{background:#141a24;border-radius:10px;padding:16px;margin:16px 0}
+select{background:#0b0e14;color:#e6e6e6;border:1px solid #333;padding:4px 8px}
+table{border-collapse:collapse;width:100%}td,th{padding:4px 8px;text-align:right;border-bottom:1px solid #222}
+.long{color:#26a69a}.short{color:#ef5350}.warn{color:#f5a623;font-size:13px}
+canvas{width:100%;height:280px}
+</style></head><body><main>
+<h1>Solana Perp Liquidation Radar</h1>
+<div class="sub" id="meta">loading snapshot…</div>
+<div class="card"><label>Market <select id="mkt"></select></label> <span id="mark"></span></div>
+<div class="card"><h3>Liquidation heatmap (notional per 1% liquidation-price bucket vs mark)</h3><canvas id="cv" width="960" height="280"></canvas></div>
+<div class="card"><h3>Cascade risk (static): notional liquidated if price moves by X%</h3><table id="tb"></table></div>
+<div class="card warn" id="assume"></div>
+<div class="card warn">Risk information only. Not investment advice. Data is a snapshot of public on-chain state and may be stale or incomplete. MIT licensed.</div>
+</main>
+<script>
+const fmt=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':n.toFixed(0);
+fetch('data/snapshot.json').then(r=>r.json()).then(s=>{
+  document.getElementById('meta').textContent=`Snapshot ${s.generatedAt} · ${s.accountsScanned}/${s.totalDriftUserAccounts} Drift accounts scanned · ${s.accountsWithTrackedPerp} with SOL/BTC/ETH perps`;
+  document.getElementById('assume').innerHTML='<b>Assumptions:</b><br>'+s.assumptions.join('<br>');
+  const sel=document.getElementById('mkt');
+  Object.keys(s.markets).forEach(k=>sel.add(new Option(k,k)));
+  const draw=()=>{
+    const m=s.markets[sel.value];
+    document.getElementById('mark').textContent='mark '+m.markPrice.toFixed(2)+' · '+m.positions+' positions';
+    const cv=document.getElementById('cv'),c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
+    const mx=Math.max(1,...m.heatmap.flatMap(b=>[b.long,b.short])),W=cv.width/61;
+    m.heatmap.forEach(b=>{const x=(b.pct+30)*W;
+      c.fillStyle='#26a69a';c.fillRect(x,cv.height-b.long/mx*cv.height,W-1,b.long/mx*cv.height);
+      c.fillStyle='#ef5350';c.fillRect(x,cv.height-b.short/mx*cv.height,W-1,b.short/mx*cv.height)});
+    c.fillStyle='#fff';c.fillRect(30*W+W/2,0,1,cv.height);
+    document.getElementById('tb').innerHTML='<tr><th>Move</th><th>Longs liquidated (price down)</th><th>Shorts liquidated (price up)</th></tr>'+
+      m.cascade.map(r=>`<tr><td>±${r.movePct}%</td><td class="long">${fmt(r.down_longs)}</td><td class="short">${fmt(r.up_shorts)}</td></tr>`).join('');
+  };
+  sel.onchange=draw;draw();
+}).catch(e=>{document.getElementById('meta').textContent='No snapshot yet: run `npm run snapshot` ('+e+')'});
+</script></body></html>

@@ -1,186 +1,541 @@
 {
- "generatedAt": "2026-12-01T05:37:49.184Z",
- "rpc": "https://api.mainnet-beta.solana.com",
+ "generatedAt": "2026-12-01T06:20:48.116Z",
+ "rpc": "https://mainnet.helius-rpc.com/",
  "totalDriftUserAccounts": 206984,
- "accountsScanned": 8000,
- "accountsWithTrackedPerp": 126,
- "positionsWithoutLiqPrice": 23,
- "positionsSkippedOtherSpotCollateral": 68,
+ "accountsScanned": 206984,
+ "accountsWithTrackedPerp": 3393,
+ "positionsWithoutLiqPrice": 532,
+ "positionsSkippedOtherSpotCollateral": 2038,
  "markets": {
   "SOL-PERP": {
    "markPrice": 83.945,
-   "positions": 52,
-   "openNotionalLong": 1280040.3691999996,
-   "openNotionalShort": 9524.3997,
+   "positions": 1222,
+   "openNotionalLong": 9723931.088850034,
+   "openNotionalShort": 2203168.4241000013,
    "heatmap": [
     {
-     "pct": -26,
-     "long": 1256358.64525,
+     "pct": -30,
+     "long": 130154.20414999999,
+     "short": 25.183499999999995
+    },
+    {
+     "pct": -29,
+     "long": 346762.52434999996,
      "short": 0
     },
     {
+     "pct": -28,
+     "long": 201281.6421,
+     "short": 50.36699999999999
+    },
+    {
+     "pct": -27,
+     "long": 321579.8638,
+     "short": 58.76149999999999
+    },
+    {
+     "pct": -26,
+     "long": 1256748.1500499998,
+     "short": 0
+    },
+    {
+     "pct": -25,
+     "long": 19723.7172,
+     "short": 41.9725
+    },
+    {
      "pct": -24,
-     "long": 180.48174999999998,
+     "long": 11204.978599999999,
+     "short": 0
+    },
+    {
+     "pct": -23,
+     "long": 20103.988049999996,
      "short": 0
     },
     {
      "pct": -22,
-     "long": 61.279849999999996,
+     "long": 304013.53310000006,
      "short": 0
     },
     {
      "pct": -21,
+     "long": 6729.0312,
+     "short": 0
+    },
+    {
+     "pct": -20,
+     "long": 11874.02025,
+     "short": 0
+    },
+    {
+     "pct": -19,
+     "long": 223413.74134999997,
+     "short": 0
+    },
+    {
+     "pct": -18,
+     "long": 27743.822500000002,
+     "short": 0
+    },
+    {
+     "pct": -17,
+     "long": 28583.2725,
+     "short": 0
+    },
+    {
+     "pct": -16,
+     "long": 661.4866,
+     "short": 41.9725
+    },
+    {
+     "pct": -15,
+     "long": 76681.23915,
+     "short": 0
+    },
+    {
+     "pct": -14,
+     "long": 42321.7112,
+     "short": 41.9725
+    },
+    {
+     "pct": -13,
+     "long": 21328.7456,
+     "short": 33.577999999999996
+    },
+    {
+     "pct": -12,
+     "long": 585228.44365,
+     "short": 50.367
+    },
+    {
+     "pct": -11,
+     "long": 10134.67985,
+     "short": 26.862399999999997
+    },
+    {
+     "pct": -10,
+     "long": 146850.0252,
+     "short": 25.1835
+    },
+    {
+     "pct": -9,
+     "long": 35409.6799,
+     "short": 0
+    },
+    {
+     "pct": -8,
+     "long": 53957.32765,
+     "short": 0
+    },
+    {
+     "pct": -7,
+     "long": 4611.0988499999985,
+     "short": 0
+    },
+    {
+     "pct": -6,
+     "long": 87014.02919999999,
+     "short": 0
+    },
+    {
+     "pct": -5,
+     "long": 146903.75,
+     "short": 436.51399999999995
+    },
+    {
+     "pct": -4,
+     "long": 1231.4731499999998,
+     "short": 0
+    },
+    {
+     "pct": -3,
+     "long": 13388.38805,
+     "short": 0
+    },
+    {
+     "pct": -1,
      "long": 41.9725,
      "short": 0
     },
     {
-     "pct": -15,
-     "long": 3500.5065,
-     "short": 0
+     "pct": 0,
+     "long": 31614.526449999998,
+     "short": 1730.9458999999997
     },
     {
-     "pct": -11,
-     "long": 4197.25,
-     "short": 0
+     "pct": 1,
+     "long": 0,
+     "short": 686.6700999999999
     },
     {
-     "pct": -10,
-     "long": 1307.0236499999999,
-     "short": 0
+     "pct": 2,
+     "long": 0,
+     "short": 5176.048699999999
     },
     {
-     "pct": -4,
-     "long": 846.1655999999999,
-     "short": 0
+     "pct": 3,
+     "long": 0,
+     "short": 114.1652
+    },
+    {
+     "pct": 4,
+     "long": 0,
+     "short": 10778.538
+    },
+    {
+     "pct": 5,
+     "long": 0,
+     "short": 6463.764999999999
+    },
+    {
+     "pct": 6,
+     "long": 0,
+     "short": 6169.9574999999995
+    },
+    {
+     "pct": 7,
+     "long": 0,
+     "short": 123.39914999999998
+    },
+    {
+     "pct": 8,
+     "long": 0,
+     "short": 167.89
     },
     {
      "pct": 9,
      "long": 0,
-     "short": 1678.8999999999999
+     "short": 1796.4229999999998
+    },
+    {
+     "pct": 10,
+     "long": 0,
+     "short": 89268.7919
+    },
+    {
+     "pct": 11,
+     "long": 0,
+     "short": 4711.832850000001
+    },
+    {
+     "pct": 13,
+     "long": 0,
+     "short": 82.2661
+    },
+    {
+     "pct": 14,
+     "long": 0,
+     "short": 270.3029
+    },
+    {
+     "pct": 15,
+     "long": 0,
+     "short": 37775.25
+    },
+    {
+     "pct": 16,
+     "long": 0,
+     "short": 33565.40824999999
     },
     {
      "pct": 17,
      "long": 0,
-     "short": 45.3303
+     "short": 2594.73995
+    },
+    {
+     "pct": 18,
+     "long": 0,
+     "short": 229.16985
+    },
+    {
+     "pct": 19,
+     "long": 0,
+     "short": 15767.389349999998
+    },
+    {
+     "pct": 20,
+     "long": 0,
+     "short": 5.87615
+    },
+    {
+     "pct": 21,
+     "long": 0,
+     "short": 1001.4638499999999
+    },
+    {
+     "pct": 22,
+     "long": 0,
+     "short": 1756.96885
+    },
+    {
+     "pct": 23,
+     "long": 0,
+     "short": 294.64694999999995
     },
     {
      "pct": 24,
      "long": 0,
-     "short": 1511.0099999999998
+     "short": 2915.40985
+    },
+    {
+     "pct": 26,
+     "long": 0,
+     "short": 5443.83325
+    },
+    {
+     "pct": 27,
+     "long": 0,
+     "short": 1973.54695
+    },
+    {
+     "pct": 28,
+     "long": 0,
+     "short": 0.8394499999999999
+    },
+    {
+     "pct": 29,
+     "long": 0,
+     "short": 4213.199549999999
     }
    ],
    "cascade": [
     {
      "movePct": 1,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 31656.498949999997,
+     "up_shorts": 1730.9458999999997
     },
     {
      "movePct": 2,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 31656.498949999997,
+     "up_shorts": 2417.616
     },
     {
      "movePct": 3,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 45044.886999999995,
+     "up_shorts": 7593.664699999998
     },
     {
      "movePct": 4,
-     "down_longs": 846.1655999999999,
-     "up_shorts": 0
+     "down_longs": 46276.36014999999,
+     "up_shorts": 7707.829899999999
     },
     {
      "movePct": 5,
-     "down_longs": 846.1655999999999,
-     "up_shorts": 0
+     "down_longs": 193180.11015,
+     "up_shorts": 18486.367899999994
     },
     {
      "movePct": 6,
-     "down_longs": 846.1655999999999,
-     "up_shorts": 0
+     "down_longs": 280194.13935,
+     "up_shorts": 24950.132899999993
     },
     {
      "movePct": 7,
-     "down_longs": 846.1655999999999,
-     "up_shorts": 0
+     "down_longs": 284805.2382,
+     "up_shorts": 31120.090399999994
     },
     {
      "movePct": 8,
-     "down_longs": 846.1655999999999,
-     "up_shorts": 0
+     "down_longs": 338762.5658500001,
+     "up_shorts": 31243.489549999995
     },
     {
      "movePct": 9,
-     "down_longs": 846.1655999999999,
-     "up_shorts": 0
+     "down_longs": 374172.24575000006,
+     "up_shorts": 31411.379549999994
     },
     {
      "movePct": 10,
-     "down_longs": 2153.18925,
-     "up_shorts": 1678.8999999999999
+     "down_longs": 521022.27095,
+     "up_shorts": 33207.80255
     },
     {
      "movePct": 11,
-     "down_longs": 6350.439249999999,
-     "up_shorts": 1678.8999999999999
+     "down_longs": 531156.9508000001,
+     "up_shorts": 122476.59445000002
     },
     {
      "movePct": 12,
-     "down_longs": 6350.439249999999,
-     "up_shorts": 1678.8999999999999
+     "down_longs": 1116385.39445,
+     "up_shorts": 127188.4273
     },
     {
      "movePct": 13,
-     "down_longs": 6350.439249999999,
-     "up_shorts": 1678.8999999999999
+     "down_longs": 1137714.1400499998,
+     "up_shorts": 127188.4273
     },
     {
      "movePct": 14,
-     "down_longs": 6350.439249999999,
-     "up_shorts": 1678.8999999999999
+     "down_longs": 1180035.8512499996,
+     "up_shorts": 127270.6934
     },
     {
      "movePct": 15,
-     "down_longs": 9850.945749999999,
-     "up_shorts": 1678.8999999999999
+     "down_longs": 1256717.0903999994,
+     "up_shorts": 127540.9963
     },
     {
      "movePct": 16,
-     "down_longs": 9850.945749999999,
-     "up_shorts": 1678.8999999999999
+     "down_longs": 1257378.5769999993,
+     "up_shorts": 165316.24629999997
     },
     {
      "movePct": 17,
-     "down_longs": 9850.945749999999,
-     "up_shorts": 1678.8999999999999
+     "down_longs": 1285961.8494999993,
+     "up_shorts": 198881.65455
     },
     {
      "movePct": 18,
-     "down_longs": 9850.945749999999,
-     "up_shorts": 1724.2303
+     "down_longs": 1313705.6719999993,
+     "up_shorts": 201476.39449999997
     },
     {
      "movePct": 19,
-     "down_longs": 9850.945749999999,
-     "up_shorts": 1724.2303
+     "down_longs": 1537119.4133499998,
+     "up_shorts": 201705.56435
     },
     {
      "movePct": 20,
-     "down_longs": 9850.945749999999,
-     "up_shorts": 1724.2303
+     "down_longs": 1548993.4335999999,
+     "up_shorts": 217472.95369999995
     }
    ]
   },
   "BTC-PERP": {
    "markPrice": 68118.628432,
-   "positions": 11,
-   "openNotionalLong": 2329.6570923744,
-   "openNotionalShort": 125706.11690841279,
+   "positions": 270,
+   "openNotionalLong": 3128170.9023056775,
+   "openNotionalShort": 4082519.6985008377,
    "heatmap": [
     {
+     "pct": -30,
+     "long": 2431.8350350224,
+     "short": 0
+    },
+    {
+     "pct": -29,
+     "long": 179574.3282724384,
+     "short": 0
+    },
+    {
+     "pct": -28,
+     "long": 122.6135311776,
+     "short": 0
+    },
+    {
+     "pct": -27,
+     "long": 1532.6691397200002,
+     "short": 0
+    },
+    {
+     "pct": -26,
+     "long": 24549.9536868928,
+     "short": 0
+    },
+    {
+     "pct": -25,
+     "long": 1842581.651634227,
+     "short": 0
+    },
+    {
+     "pct": -24,
+     "long": 20435.588529599998,
+     "short": 0
+    },
+    {
+     "pct": -22,
+     "long": 1035.4031521663999,
+     "short": 0
+    },
+    {
+     "pct": -21,
+     "long": 49726.59875536,
+     "short": 0
+    },
+    {
+     "pct": -20,
+     "long": 2295.5977781583997,
+     "short": 0
+    },
+    {
+     "pct": -19,
+     "long": 2935.9128854192,
+     "short": 0
+    },
+    {
+     "pct": -18,
+     "long": 2138.9249327648,
+     "short": 0
+    },
+    {
+     "pct": -17,
+     "long": 7820.0185439936,
+     "short": 0
+    },
+    {
+     "pct": -16,
+     "long": 7792.7710926208,
+     "short": 0
+    },
+    {
+     "pct": -15,
+     "long": 40.871177059199994,
+     "short": 0
+    },
+    {
+     "pct": -14,
+     "long": 13378.498624044798,
+     "short": 0
+    },
+    {
+     "pct": -13,
+     "long": 32260.982425395203,
+     "short": 0
+    },
+    {
+     "pct": -12,
+     "long": 8869.0454218464,
+     "short": 0
+    },
+    {
+     "pct": -11,
+     "long": 2152.5486584512,
+     "short": 0
+    },
+    {
+     "pct": -10,
+     "long": 10640.129761078402,
+     "short": 0
+    },
+    {
+     "pct": -9,
+     "long": 844.6709925568,
+     "short": 0
+    },
+    {
+     "pct": -8,
+     "long": 510.88971324,
+     "short": 0
+    },
+    {
+     "pct": -7,
+     "long": 2309.2215038448,
+     "short": 0
+    },
+    {
      "pct": -6,
-     "long": 1396.431882856,
+     "long": 2200.2316983535998,
+     "short": 0
+    },
+    {
+     "pct": -2,
+     "long": 9386.7469979296,
+     "short": 0
+    },
+    {
+     "pct": -1,
+     "long": 388.2761820624,
      "short": 0
     },
     {
@@ -191,127 +546,328 @@
     {
      "pct": 1,
      "long": 0,
-     "short": 231.60333666879998
+     "short": 279.2863765712
+    },
+    {
+     "pct": 2,
+     "long": 0,
+     "short": 128825.95009059839
+    },
+    {
+     "pct": 3,
+     "long": 0,
+     "short": 2268.3503267856
+    },
+    {
+     "pct": 4,
+     "long": 0,
+     "short": 75489.06402834241
+    },
+    {
+     "pct": 8,
+     "long": 0,
+     "short": 80018.95281907041
+    },
+    {
+     "pct": 9,
+     "long": 0,
+     "short": 388.2761820624
+    },
+    {
+     "pct": 11,
+     "long": 0,
+     "short": 170.29657108
+    },
+    {
+     "pct": 12,
+     "long": 0,
+     "short": 2833.7349427711997
+    },
+    {
+     "pct": 13,
+     "long": 0,
+     "short": 3882.761820624
+    },
+    {
+     "pct": 14,
+     "long": 0,
+     "short": 2356.9045437472
+    },
+    {
+     "pct": 15,
+     "long": 0,
+     "short": 9509.3605291072
+    },
+    {
+     "pct": 16,
+     "long": 0,
+     "short": 197.5440224528
+    },
+    {
+     "pct": 17,
+     "long": 0,
+     "short": 39127.3401713408
+    },
+    {
+     "pct": 18,
+     "long": 0,
+     "short": 4359.592219648
     },
     {
      "pct": 20,
      "long": 0,
      "short": 6.8118628432
+    },
+    {
+     "pct": 21,
+     "long": 0,
+     "short": 3569.4161298368
+    },
+    {
+     "pct": 22,
+     "long": 0,
+     "short": 284293.095760952
+    },
+    {
+     "pct": 23,
+     "long": 0,
+     "short": 46225.3012539552
+    },
+    {
+     "pct": 28,
+     "long": 0,
+     "short": 306492.95676694077
+    },
+    {
+     "pct": 30,
+     "long": 0,
+     "short": 133226.4134873056
+    }
+   ],
+   "cascade": [
+    {
+     "movePct": 1,
+     "down_longs": 388.2761820624,
+     "up_shorts": 504.0778503968
+    },
+    {
+     "movePct": 2,
+     "down_longs": 9775.023179992,
+     "up_shorts": 783.3642269679999
+    },
+    {
+     "movePct": 3,
+     "down_longs": 9775.023179992,
+     "up_shorts": 129609.3143175664
+    },
+    {
+     "movePct": 4,
+     "down_longs": 9775.023179992,
+     "up_shorts": 131877.664644352
+    },
+    {
+     "movePct": 5,
+     "down_longs": 9775.023179992,
+     "up_shorts": 207366.72867269441
+    },
+    {
+     "movePct": 6,
+     "down_longs": 11975.2548783456,
+     "up_shorts": 207366.72867269441
+    },
+    {
+     "movePct": 7,
+     "down_longs": 14284.476382190402,
+     "up_shorts": 207366.72867269441
+    },
+    {
+     "movePct": 8,
+     "down_longs": 14795.366095430403,
+     "up_shorts": 207366.72867269441
+    },
+    {
+     "movePct": 9,
+     "down_longs": 15640.037087987203,
+     "up_shorts": 287385.6814917648
+    },
+    {
+     "movePct": 10,
+     "down_longs": 26280.1668490656,
+     "up_shorts": 287773.9576738272
+    },
+    {
+     "movePct": 11,
+     "down_longs": 28432.715507516798,
+     "up_shorts": 287773.9576738272
+    },
+    {
+     "movePct": 12,
+     "down_longs": 37301.760929363205,
+     "up_shorts": 287944.25424490724
+    },
+    {
+     "movePct": 13,
+     "down_longs": 69562.7433547584,
+     "up_shorts": 290777.9891876784
+    },
+    {
+     "movePct": 14,
+     "down_longs": 82941.2419788032,
+     "up_shorts": 294660.7510083024
+    },
+    {
+     "movePct": 15,
+     "down_longs": 82982.1131558624,
+     "up_shorts": 297017.6555520496
+    },
+    {
+     "movePct": 16,
+     "down_longs": 90774.8842484832,
+     "up_shorts": 306527.0160811568
+    },
+    {
+     "movePct": 17,
+     "down_longs": 98594.9027924768,
+     "up_shorts": 306724.56010360963
+    },
+    {
+     "movePct": 18,
+     "down_longs": 100733.82772524159,
+     "up_shorts": 345851.9002749504
+    },
+    {
+     "movePct": 19,
+     "down_longs": 103669.7406106608,
+     "up_shorts": 350211.49249459844
+    },
+    {
+     "movePct": 20,
+     "down_longs": 105965.33838881917,
+     "up_shorts": 350211.49249459844
+    }
+   ]
+  },
+  "ETH-PERP": {
+   "markPrice": 2128.522358,
+   "positions": 129,
+   "openNotionalLong": 1798501.3519591747,
+   "openNotionalShort": 750155.1346299403,
+   "heatmap": [
+    {
+     "pct": -30,
+     "long": 1323.9409066760002,
+     "short": 0
+    },
+    {
+     "pct": -29,
+     "long": 187.309967504,
+     "short": 0
+    },
+    {
+     "pct": -25,
+     "long": 42.57044716000001,
+     "short": 0
+    },
+    {
+     "pct": -23,
+     "long": 14899.656506000001,
+     "short": 0
+    },
+    {
+     "pct": -20,
+     "long": 19156.701222000003,
+     "short": 0
+    },
+    {
+     "pct": -18,
+     "long": 1187.7154757640003,
+     "short": 0
+    },
+    {
+     "pct": -16,
+     "long": 131.968386196,
+     "short": 0
+    },
+    {
+     "pct": -13,
+     "long": 21285.22358,
+     "short": 0
+    },
+    {
+     "pct": -12,
+     "long": 749.239870016,
+     "short": 0
+    },
+    {
+     "pct": -10,
+     "long": 12.771134148000002,
+     "short": 0
+    },
+    {
+     "pct": -8,
+     "long": 2188.1209840240003,
+     "short": 0
+    },
+    {
+     "pct": 2,
+     "long": 0,
+     "short": 461.88935168600005
+    },
+    {
+     "pct": 8,
+     "long": 0,
+     "short": 97.912028468
+    },
+    {
+     "pct": 10,
+     "long": 0,
+     "short": 4288.9725513700005
+    },
+    {
+     "pct": 11,
+     "long": 0,
+     "short": 2143.422014506
+    },
+    {
+     "pct": 12,
+     "long": 0,
+     "short": 2160.4501933700003
+    },
+    {
+     "pct": 16,
+     "long": 0,
+     "short": 8241.638570176001
+    },
+    {
+     "pct": 17,
+     "long": 0,
+     "short": 36.18488008600001
+    },
+    {
+     "pct": 18,
+     "long": 0,
+     "short": 4406.04128106
+    },
+    {
+     "pct": 20,
+     "long": 0,
+     "short": 891.8508680020001
+    },
+    {
+     "pct": 21,
+     "long": 0,
+     "short": 42.57044716000001
+    },
+    {
+     "pct": 28,
+     "long": 0,
+     "short": 800.3244066080001
     }
    ],
    "cascade": [
     {
      "movePct": 1,
      "down_longs": 0,
-     "up_shorts": 504.0778503968
-    },
-    {
-     "movePct": 2,
-     "down_longs": 0,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 3,
-     "down_longs": 0,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 4,
-     "down_longs": 0,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 5,
-     "down_longs": 0,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 6,
-     "down_longs": 1396.431882856,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 7,
-     "down_longs": 1396.431882856,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 8,
-     "down_longs": 1396.431882856,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 9,
-     "down_longs": 1396.431882856,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 10,
-     "down_longs": 1396.431882856,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 11,
-     "down_longs": 1396.431882856,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 12,
-     "down_longs": 1396.431882856,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 13,
-     "down_longs": 1396.431882856,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 14,
-     "down_longs": 1396.431882856,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 15,
-     "down_longs": 1396.431882856,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 16,
-     "down_longs": 1396.431882856,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 17,
-     "down_longs": 1396.431882856,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 18,
-     "down_longs": 1396.431882856,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 19,
-     "down_longs": 1396.431882856,
-     "up_shorts": 735.6811870655999
-    },
-    {
-     "movePct": 20,
-     "down_longs": 1396.431882856,
-     "up_shorts": 735.6811870655999
-    }
-   ]
-  },
-  "ETH-PERP": {
-   "markPrice": 2128.522358,
-   "positions": 2,
-   "openNotionalLong": 136.225430912,
-   "openNotionalShort": 1106.83162616,
-   "heatmap": [],
-   "cascade": [
-    {
-     "movePct": 1,
-     "down_longs": 0,
      "up_shorts": 0
     },
     {
@@ -322,92 +878,92 @@
     {
      "movePct": 3,
      "down_longs": 0,
-     "up_shorts": 0
+     "up_shorts": 461.88935168600005
     },
     {
      "movePct": 4,
      "down_longs": 0,
-     "up_shorts": 0
+     "up_shorts": 461.88935168600005
     },
     {
      "movePct": 5,
      "down_longs": 0,
-     "up_shorts": 0
+     "up_shorts": 461.88935168600005
     },
     {
      "movePct": 6,
      "down_longs": 0,
-     "up_shorts": 0
+     "up_shorts": 461.88935168600005
     },
     {
      "movePct": 7,
      "down_longs": 0,
-     "up_shorts": 0
+     "up_shorts": 461.88935168600005
     },
     {
      "movePct": 8,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 2188.1209840240003,
+     "up_shorts": 461.88935168600005
     },
     {
      "movePct": 9,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 2188.1209840240003,
+     "up_shorts": 559.8013801540001
     },
     {
      "movePct": 10,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 2200.892118172,
+     "up_shorts": 559.8013801540001
     },
     {
      "movePct": 11,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 2200.892118172,
+     "up_shorts": 4848.773931524001
     },
     {
      "movePct": 12,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 2950.1319881880004,
+     "up_shorts": 6992.19594603
     },
     {
      "movePct": 13,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 24235.355568188003,
+     "up_shorts": 9152.6461394
     },
     {
      "movePct": 14,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 24235.355568188003,
+     "up_shorts": 9152.6461394
     },
     {
      "movePct": 15,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 24235.355568188003,
+     "up_shorts": 9152.6461394
     },
     {
      "movePct": 16,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 24367.323954384003,
+     "up_shorts": 9152.6461394
     },
     {
      "movePct": 17,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 24367.323954384003,
+     "up_shorts": 17394.284709576
     },
     {
      "movePct": 18,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 25555.039430148005,
+     "up_shorts": 17430.469589662003
     },
     {
      "movePct": 19,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 25555.039430148005,
+     "up_shorts": 21836.510870722006
     },
     {
      "movePct": 20,
-     "down_longs": 0,
-     "up_shorts": 0
+     "down_longs": 44711.74065214801,
+     "up_shorts": 21836.510870722006
     }
    ]
   }
