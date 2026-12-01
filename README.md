@@ -9,6 +9,8 @@
 
 # Solana Perp Liquidation Radar
 
+**Live dashboard:** https://hongjin-he.github.io/solana-perp-liquidation-radar/ (refreshed every 3 hours by GitHub Actions)
+
 Open-source liquidation heatmap and cascade-risk indicator for Solana perpetual DEXs (Drift first).
 
 > **Status: runs end-to-end on mainnet (2026-11-30), sampled data only.** Pinned `@drift-labs/sdk@2.156.0` (the `latest` beta 2.163 failed to decode on-chain accounts). The default run scans a **sample of 8,000 of ~207k** Drift accounts (`MAX_USERS`), and only counts SOL/BTC/ETH perps with USDC/SOL collateral; accounts holding other spot collateral are skipped and counted in `positionsSkippedOtherSpotCollateral`. `npm run verify` is a same-SDK reproducibility check (0.000% diff on 10 positions), not an independent check; compare against app.drift.trade before relying on any number.
@@ -30,7 +32,7 @@ RPC_URL=<optional Helius free-tier URL> MAX_USERS=2000 npm run snapshot   # MAX_
 npm run verify      # samples 10 accounts, compares against a fresh SDK computation
 npm run serve       # http://localhost:8080
 ```
-The public RPC is rate-limited; a full scan reads several GB of account data, so use a free Helius key or raise `SLEEP_MS`. `examples/snapshot.yml.example` shows a GitHub Actions schedule (every 10 min); it is not enabled.
+The public RPC is rate-limited; a full scan reads several GB of account data, so use a free Helius key or raise `SLEEP_MS`. The live dashboard is rebuilt every 3 hours by `.github/workflows/pages.yml`.
 
 ## Limitations
 - Static cascade ignores price impact, oracle lag, insurance fund, partial liquidations and margin top-ups.
