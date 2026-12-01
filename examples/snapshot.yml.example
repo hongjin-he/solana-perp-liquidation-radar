@@ -1,0 +1,24 @@
+# Example only - NOT enabled. To use: copy to .github/workflows/snapshot.yml in your own repo.
+name: snapshot
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run snapshot
+        env:
+          RPC_URL: ${{ secrets.RPC_URL }}   # free-tier Helius URL; falls back to public RPC if unset
+      - run: |
+          git config user.name "radar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add web/data/snapshot.json
+          git commit -m "snapshot" || echo "no change"
+          git push
