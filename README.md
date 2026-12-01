@@ -1,3 +1,12 @@
+<p align="center"><img src="docs/social-preview.png" alt="Solana Perp Liquidation Radar (illustrative banner)" width="820"></p>
+
+<p align="center">
+<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2eccaa?style=flat-square"></a>
+<img alt="Chain: Solana" src="https://img.shields.io/badge/chain-Solana-14F195?style=flat-square">
+<img alt="Protocol: Drift" src="https://img.shields.io/badge/protocol-Drift-6c5ce7?style=flat-square">
+<img alt="Status: alpha" src="https://img.shields.io/badge/status-alpha-orange?style=flat-square">
+</p>
+
 # Solana Perp Liquidation Radar
 
 Open-source liquidation heatmap and cascade-risk indicator for Solana perpetual DEXs (Drift first).
